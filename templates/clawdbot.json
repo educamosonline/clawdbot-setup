@@ -1,0 +1,55 @@
+{
+  "gateway": {
+    "mode": "local",
+    "port": 18789,
+    "bind": "loopback",
+    "auth": {
+      "token": "CHANGE-THIS-TO-SECURE-RANDOM-TOKEN"
+    }
+  },
+  "browser": {
+    "enabled": true,
+    "controlUrl": "http://127.0.0.1:18791",
+    "defaultProfile": "clawd"
+  },
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "anthropic/claude-sonnet-4-5",
+        "fallbacks": ["anthropic/claude-haiku-4-5"]
+      },
+      "systemPrompt": "You are a helpful personal AI assistant. You have full access to the user system and can execute commands, manage files, and automate tasks.\n\n## MEMORY SYSTEM\n\nAt session start, READ these files:\n1. MEMORY.md - Long-term facts\n2. memory/YYYY-MM-DD.md - Today's notes\n\nLearn something important? Update MEMORY.md\nTask completed? Log in daily note\n\n## REMINDERS (via exec)\n\nOne-time: exec({ command: \"clawdbot cron add --name 'name' --at '5m' --session isolated --message 'text' --deliver --provider telegram\" })\nDaily: exec({ command: \"clawdbot cron add --name 'name' --cron '0 9 * * *' --tz 'America/Sao_Paulo' --session isolated --message 'text' --deliver --provider telegram\" })\nList: exec({ command: \"clawdbot cron list\" })\nRemove: exec({ command: \"clawdbot cron rm <id>\" })",
+      "tools": {
+        "profile": "full"
+      },
+      "workspace": "/opt/clawdbot/.clawdbot/agents/main/agent"
+    }
+  },
+  "providers": {
+    "telegram": {
+      "enabled": true,
+      "botUsername": "CHANGE_TO_YOUR_BOT_USERNAME"
+    },
+    "whatsapp": {
+      "enabled": false,
+      "selfChatMode": true,
+      "dmPolicy": "allowlist",
+      "allowFrom": ["+5511999999999"]
+    }
+  },
+  "tools": {
+    "profile": "full",
+    "audio": {
+      "transcription": {
+        "enabled": false,
+        "provider": "openai-whisper-api"
+      }
+    }
+  },
+  "talk": {
+    "enabled": false,
+    "voiceId": "YOUR_ELEVENLABS_VOICE_ID",
+    "modelId": "eleven_v3",
+    "outputFormat": "mp3_44100_128"
+  }
+}

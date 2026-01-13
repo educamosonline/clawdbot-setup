@@ -1,0 +1,24 @@
+[Unit]
+Description=Clawdbot Personal AI Assistant Gateway
+Documentation=https://docs.clawd.bot
+After=network.target
+
+[Service]
+Type=simple
+User=clawdbot
+Group=clawdbot
+WorkingDirectory=/opt/clawdbot
+EnvironmentFile=/opt/clawdbot/.env
+ExecStart=/usr/bin/clawdbot gateway --port 18789 --bind loopback --verbose
+Restart=always
+RestartSec=10
+
+# Security hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/clawdbot
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
